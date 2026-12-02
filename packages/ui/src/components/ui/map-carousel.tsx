@@ -216,7 +216,7 @@ const HotelCard = ({
   >
     {/* Rating badge - top right */}
     {location.rating && (
-      <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-sm px-1.5 py-0.5">
+      <div className="absolute top-3 right-3 bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-sm px-1.5 py-0.5">
         {location.rating}
       </div>
     )}
@@ -236,7 +236,7 @@ const HotelCard = ({
     {/* Content */}
     <div className="flex flex-col justify-center min-w-0 flex-1 pointer-events-none">
       {location.name && (
-        <h3 className="font-[weight:var(--font-body-weight-action)] text-sm leading-tight truncate pr-8">
+        <h3 className="font-[weight:var(--font-body-weight-action)] text-sm leading-tight truncate pr-10">
           {location.name}
         </h3>
       )}
