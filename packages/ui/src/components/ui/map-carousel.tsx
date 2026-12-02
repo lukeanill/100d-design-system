@@ -208,7 +208,7 @@ const HotelCard = ({
   <button
     onClick={onClick}
     className={cn(
-      "relative flex gap-3 p-2 rounded-xl border bg-card min-w-[300px] max-w-[300px] text-left transition-all duration-(--motion-fast) ease-(--motion-transition-ease) shrink-0 cursor-pointer select-none shadow-lg",
+      "relative flex gap-3 p-2 rounded-lg border bg-card min-w-[300px] max-w-[300px] text-left transition-all duration-(--motion-fast) ease-(--motion-transition-ease) shrink-0 cursor-pointer select-none shadow-lg",
       isSelected
         ? "ring-1 ring-foreground border-foreground"
         : "hover:border-foreground/30"
@@ -216,7 +216,7 @@ const HotelCard = ({
   >
     {/* Rating badge - top right */}
     {location.rating && (
-      <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-md px-1.5 py-0.5">
+      <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-sm px-1.5 py-0.5">
         {location.rating}
       </div>
     )}
@@ -227,7 +227,7 @@ const HotelCard = ({
         <BlockImage
           src={location.image}
           alt={location.name || "Location image"}
-          className="w-24 h-20 rounded-lg object-cover pointer-events-none"
+          className="w-24 h-20 rounded-md object-cover pointer-events-none"
           draggable={false}
         />
       </div>
@@ -289,7 +289,7 @@ const LocationListCard = ({
   >
     {/* Thumbnail */}
     {location.image && (
-      <div className="size-20 flex-shrink-0 overflow-hidden rounded-md bg-muted">
+      <div className="size-20 flex-shrink-0 overflow-hidden rounded-sm bg-muted">
         <BlockImage
           src={location.image}
           alt={location.name || "Location image"}
@@ -315,7 +315,7 @@ const LocationListCard = ({
       )}
       {location.rating && (
         <div className="flex items-center gap-1 mt-1">
-          <span className="bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-md px-1.5 py-0.5">
+          <span className="bg-primary text-primary-foreground text-xs font-[weight:var(--font-body-weight-emphasis)] rounded-sm px-1.5 py-0.5">
             {location.rating}
           </span>
         </div>
@@ -1006,7 +1006,7 @@ const MapCarouselView = ({ data, actions, appearance }: MapCarouselProps) => {
   }
   return (
     <div
-      className="relative w-full rounded-xl border bg-card overflow-hidden"
+      className="relative w-full rounded-lg border bg-card overflow-hidden"
       style={{ height: mapHeight }}
     >
       {/* Expand button in top right */}
