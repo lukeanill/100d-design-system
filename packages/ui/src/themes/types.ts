@@ -55,7 +55,7 @@ export interface ThemeFont {
   actionWeight?: number
   /** The face is the italic of its family (Figma writes it into the name, "Migra Italic"). */
   italic?: boolean
-  /** The font's line height as a percent of its size, written as `--font-<role>-line-height`. Defaults to 160 for body and 140 for the primary and secondary (heading) faces, the Figma text styles. */
+  /** The font's line height as a percent of its size, written as `--font-<role>-line-height`. Defaults to 140 for every face (Figma says 160 for body; lowered on purpose). */
   lineHeight?: number
   /** The font's letter spacing as a percent of the size: the Figma `font/<role>/letter-spacing`. Defaults to 0. */
   letterSpacing?: number

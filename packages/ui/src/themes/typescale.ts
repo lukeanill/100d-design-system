@@ -21,10 +21,10 @@ export const TAILWIND_TEXT: Record<string, TypeStep> = {
 }
 
 /**
- * The Figma text styles' line-heights, in percent: body steps (body/*) 160%, heading steps (pri/reg/h*) 140%. These are
+ * The Figma text styles' line-heights, in percent: body steps (body/*) 140% (Figma says 160%; lowered to 140% on purpose), heading steps (pri/reg/h*) 140%. These are
  * only the defaults: a theme sets its own through `fonts.<role>.lineHeight`, and every text style reads the theme's token.
  */
-export const BODY_LINE_HEIGHT_PERCENT = 160
+export const BODY_LINE_HEIGHT_PERCENT = 140
 export const HEADING_LINE_HEIGHT_PERCENT = 140
 
 /** The line-height token Tailwind's text-<name> reads: the body token for xs to xl, the primary (heading) token for 2xl and up. */

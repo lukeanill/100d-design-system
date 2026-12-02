@@ -87,9 +87,9 @@ Counts: 207 custom properties, 49 text styles and glass surfaces.
 | `--font-secondary-weight-regular` | `200` | Weight of the secondary face: regular / emphasis. | secondary headings (regular and bold) |
 | `--font-secondary-weight-emphasis` | `800` | Weight of the secondary face: regular / emphasis. | secondary headings (regular and bold) |
 | `--font-secondary-letter-spacing` | `0em` | Letter spacing of the secondary face, in em. | secondary headings |
-| `--font-body-line-height` | `1.6` | Line height of each font role (unitless): body 160%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
-| `--font-primary-line-height` | `1.4` | Line height of each font role (unitless): body 160%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
-| `--font-secondary-line-height` | `1.4` | Line height of each font role (unitless): body 160%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
+| `--font-body-line-height` | `1.4` | Line height of each font role (unitless): body 140%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
+| `--font-primary-line-height` | `1.4` | Line height of each font role (unitless): body 140%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
+| `--font-secondary-line-height` | `1.4` | Line height of each font role (unitless): body 140%, primary and secondary (headings) 140% unless the theme sets its own. | body and heading text styles |
 | `--font-body-letter-spacing` | `0em` | Letter spacing of body text, in em. | body text styles |
 | `--h1-weight` | `200` | Per-heading weight and size (size reads the typescale). | `<h1>`–`<h6>` base styles |
 | `--h2-weight` | `200` | Per-heading weight and size (size reads the typescale). | `<h1>`–`<h6>` base styles |

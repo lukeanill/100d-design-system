@@ -105,7 +105,7 @@ describe("themeToCss", () => {
     expect(sizesOf("berghain", "md")).toContain("--text-sm: var(--typescale-sm);")
     expect(sizesOf("berghain", "md")).toContain("--text-base: var(--typescale-md);")
     expect(sizesOf("berghain", "md")).toContain("--h1-size: var(--typescale-h1);")
-    // Tailwind's text sizes take the theme's line-height tokens (default 160% for body steps, 140% for heading steps)
+    // Tailwind's text sizes take the theme's line-height tokens (default 140% for body steps, 140% for heading steps)
     expect(sizesOf("berghain", "md")).toContain("--text-sm--line-height: var(--font-body-line-height);")
     expect(sizesOf("berghain", "md")).toContain("--text-xl: var(--typescale-lg);")
     expect(sizesOf("berghain", "md")).toContain("--text-xl--line-height: var(--font-body-line-height);")
