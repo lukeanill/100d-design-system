@@ -1,15 +1,19 @@
 import React, { useState } from "react"
 import { useChannel } from "storybook/manager-api"
 import { useTheme } from "storybook/theming"
-import { REQUEST_EVENT, UPDATE_EVENT, type TokensPayload } from "./events"
+import { HIGHLIGHT_EVENT, REQUEST_EVENT, UPDATE_EVENT, type TokensPayload } from "./events"
 import type { TokenUse } from "./scan"
 
 const COLUMNS = "minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1.4fr)"
 
-function Row({ use, muted, border }: { use: TokenUse; muted: string; border: string }) {
+function Row({ use, muted, border, onHover }: { use: TokenUse; muted: string; border: string; onHover: (token: string | null) => void }) {
   const colour = use.group === "Colour"
   return (
-    <div style={{ display: "grid", gridTemplateColumns: COLUMNS, gap: 12, alignItems: "center", padding: "8px 0", borderTop: `1px solid ${border}` }}>
+    <div
+      onMouseEnter={() => onHover(use.token)}
+      onMouseLeave={() => onHover(null)}
+      style={{ display: "grid", gridTemplateColumns: COLUMNS, gap: 12, alignItems: "center", padding: "8px 0", borderTop: `1px solid ${border}`, cursor: "default" }}
+    >
       <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
         {colour && <span style={{ width: 18, height: 18, borderRadius: 4, flex: "none", background: use.value, border: `1px solid ${border}` }} />}
         <code style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{use.token}</code>
@@ -68,7 +72,7 @@ export function TokensPanel() {
         <section key={group} style={{ marginTop: -8 }}>
           <div style={{ fontWeight: 600, marginBottom: 2 }}>{group}</div>
           {data.uses.filter((u) => u.group === group).map((u) => (
-            <Row key={u.token} use={u} muted={muted} border={border} />
+            <Row key={u.token} use={u} muted={muted} border={border} onHover={(t) => emit(HIGHLIGHT_EVENT, t)} />
           ))}
         </section>
       ))}
@@ -93,7 +97,7 @@ export function TokensPanel() {
       </section>
 
       <div style={{ color: muted }}>
-        Read from the styles that apply to what is showing: a hover or focus style appears here while that state is active.
+        Hover a row to outline the parts that use that token. Read from the styles that apply to what is showing: a hover or focus style appears here while that state is active.
       </div>
     </div>
   )

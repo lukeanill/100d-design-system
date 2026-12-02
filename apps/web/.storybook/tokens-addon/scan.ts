@@ -100,7 +100,7 @@ const partName = (el: Element) => {
   return role ? `${tag}[${role}]` : tag
 }
 
-export function scanTokens(roots: Element[], theme: Theme): TokenUse[] {
+export function scanTokens(roots: Element[], theme: Theme, elementsOut?: Map<string, Set<Element>>): TokenUse[] {
   const rules = collectRules()
   const rootStyle = getComputedStyle(document.documentElement)
   const uses = new Map<string, { properties: Set<string>; parts: Set<string> }>()
@@ -125,6 +125,11 @@ export function scanTokens(roots: Element[], theme: Theme): TokenUse[] {
           const word = PROPERTY_WORDS[property]
           if (word) entry.properties.add(word)
           entry.parts.add(partName(el))
+          if (elementsOut) {
+            const set = elementsOut.get(`--${token}`) ?? new Set<Element>()
+            set.add(el)
+            elementsOut.set(`--${token}`, set)
+          }
           uses.set(token, entry)
         }
       }
