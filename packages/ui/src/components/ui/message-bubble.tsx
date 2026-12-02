@@ -146,7 +146,7 @@ const MessageBubbleView = ({
         {content && (
           <div
             className={cn(
-              "rounded-md px-4 py-2",
+              "rounded-md p-4",
               isOwn
                 ? "bg-primary text-primary-foreground rounded-br-none"
                 : "bg-muted rounded-bl-none"
@@ -383,7 +383,7 @@ export const MessageWithReactions = ({
         {content && (
           <div
             className={cn(
-              "rounded-md px-4 py-2",
+              "rounded-md p-4",
               isOwn
                 ? "bg-primary text-primary-foreground rounded-br-none"
                 : "bg-muted rounded-bl-none"
