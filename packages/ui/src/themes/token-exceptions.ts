@@ -21,6 +21,17 @@ export interface TokenException {
   agreedOn: string
 }
 
+/** Exceptions that hold for every component, shown in each component's Tokens panel. */
+export const GLOBAL_TOKEN_EXCEPTIONS: TokenException[] = [
+  {
+    what: "Body text line height is 140% instead of Figma's 160%",
+    token: "--font-body-line-height",
+    figma: "Figma body text styles (body/*), line height 160%",
+    why: "160% read too loose inside components; lowered as a flat rule for every theme. Figma not yet updated",
+    agreedOn: "2026-12-02",
+  },
+]
+
 /** Keyed by the component's Storybook title. */
 export const TOKEN_EXCEPTIONS: Record<string, TokenException[]> = {
   "Components/Selects/Radio": [
@@ -34,4 +45,4 @@ export const TOKEN_EXCEPTIONS: Record<string, TokenException[]> = {
   ],
 }
 
-export const exceptionsFor = (title: string): TokenException[] => TOKEN_EXCEPTIONS[title] ?? []
+export const exceptionsFor = (title: string): TokenException[] => [...GLOBAL_TOKEN_EXCEPTIONS, ...(TOKEN_EXCEPTIONS[title] ?? [])]
